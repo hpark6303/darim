@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Darim (다림) — Evidence-Based Functional Fitness &amp; Aging-in-Place 3D Movement AI</title>
+  <meta name="description" content="Darim turns ordinary cameras into a 3D posture, mobility, InBody, and live exercise coaching station for wellness centers, everyday community spaces, and aging-in-place independence." />
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* 다림 화이트랩(White Lab) 디자인 시스템 — base.css & play.css 그대로 계승 */
+    :root {
+      color-scheme: light;
+      --bg: #e9eef1;
+      --ink: #0d1a22;
+      --ink2: #3d525d;
+      --ink3: #546873;
+      --line: rgba(30, 60, 80, .12);
+      --line2: rgba(30, 60, 80, .24);
+      --raise: rgba(30, 60, 80, .06);
+      --panel: rgba(255, 255, 255, .78);
+      --solid: #ffffff;
+      --teal: #007a92;
+      --cool: #0096b2;
+      --hot: #ff5c26;
+      --hot-t: #b83a0c;
+      --good: #0f7f5a;
+      --mild: #d98a00;
+      --care: #e23c1b;
+      --care-t: #b92c0e;
+      --tight: #ff4a26;
+      --weak: #2b5dff;
+      --target: #00a3c4;
+      --sans: "Pretendard Variable", "Geist", -apple-system, "Apple SD Gothic Neo", sans-serif;
+      --num: "Geist", "Pretendard Variable", sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+      --r: 14px;
+      --rr: 26px;
+      --lift: 0 1px 0 #fff inset, 0 20px 44px rgba(40, 70, 90, .11);
+      --float: 0 1px 0 #fff inset, 0 10px 28px rgba(40, 70, 90, .11);
+      --room:
+        radial-gradient(ellipse 68vw 60vh at 50% 18%, #ffffff 0%, rgba(255, 255, 255, .78) 46%, transparent 100%),
+        linear-gradient(180deg, #eef2f4 0%, #f3f6f7 62%, #dfe6ea 86%, #e6ecef 100%);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font: 400 15.5px/1.62 var(--sans);
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      -webkit-font-smoothing: antialiased;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: var(--room);
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, select { font: inherit; color: inherit; }
+    button { background: none; border: 0; cursor: pointer; }
+    img { display: block; max-width: 100%; }
+    .num { font-family: var(--num); font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 40;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(238, 242, 244, .82);
+      border-bottom: 1px solid var(--line);
+    }
+    .bar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; height: 68px;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-weight: 800; font-size: 18px; letter-spacing: -.03em;
+    }
+    .brand img { width: 32px; height: 32px; border-radius: 9px; box-shadow: 0 6px 14px rgba(13, 26, 34, .18); }
+    .brand small { font-weight: 600; font-size: 13.5px; color: var(--ink3); letter-spacing: 0; }
+    .nav-links { display: flex; gap: 24px; font-size: 14.5px; font-weight: 600; color: var(--ink2); }
+    .nav-links a:hover { color: var(--ink); }
+    .bar-right { display: flex; align-items: center; gap: 10px; }
+
+    /* White-Lab Segmented Switcher */
+    .seg {
+      display: inline-flex; gap: 2px; padding: 3px;
+      border-radius: 22px; background: var(--raise);
+      box-shadow: inset 0 0 0 1px rgba(30, 60, 80, .06);
+    }
+    .seg button {
+      min-height: 34px; padding: 0 13px; border-radius: 18px;
+      font-size: 13.5px; font-weight: 650; color: var(--ink2);
+      white-space: nowrap; transition: background .15s, color .15s, box-shadow .15s;
+    }
+    .seg button:hover { color: var(--ink); }
+    .seg button.on {
+      background: #fff; color: var(--ink);
+      box-shadow: 0 2px 8px rgba(30, 60, 80, .14);
+    }
+
+    /* Buttons (base.css exact pill buttons) */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 48px; padding: 0 22px; border-radius: 24px;
+      font-weight: 700; font-size: 15px; white-space: nowrap;
+      transition: background .15s, box-shadow .15s, transform .12s;
+    }
+    .btn:active { transform: scale(.98); }
+    .btn.main { background: var(--ink); color: #fff; box-shadow: 0 12px 26px rgba(13, 26, 34, .2); }
+    .btn.main:hover { background: #1c303b; }
+    .btn.line { background: #fff; color: var(--ink); box-shadow: 0 0 0 1px var(--line), 0 6px 16px rgba(40, 70, 90, .08); }
+    .btn.line:hover { box-shadow: 0 0 0 1px var(--line2), 0 10px 22px rgba(40, 70, 90, .13); }
+    .btn.small { min-height: 38px; padding: 0 16px; font-size: 13.5px; }
+
+    /* Cards & Tags */
+    .card {
+      background: var(--panel);
+      border-radius: var(--rr);
+      box-shadow: var(--lift);
+      border: 1px solid rgba(255, 255, 255, .9);
+    }
+    .pill-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      background: #fff; color: var(--ink2); font-size: 13px; font-weight: 650;
+      box-shadow: 0 0 0 1px var(--line), 0 4px 12px rgba(40, 70, 90, .06);
+    }
+    .dot-hot { width: 8px; height: 8px; border-radius: 50%; background: var(--hot); }
+    .dot-teal { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); }
+    .k { display: inline-block; width: 10px; height: 10px; border-radius: 3px; flex: none; }
+    .k.tight { background: var(--tight); }
+    .k.weak { background: var(--weak); }
+    .k.good { background: var(--good); }
+    .k.target { background: var(--target); }
+
+    /* Hero */
+    .hero { padding: 54px 0 48px; }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.02fr 1.15fr;
+      gap: 36px; align-items: center;
+    }
+    .hero h1 {
+      font-size: clamp(32px, 4.4vw, 50px);
+      font-weight: 800; letter-spacing: -.04em; line-height: 1.15;
+      margin-top: 16px;
+    }
+    .hero h1 em { color: var(--teal); font-style: normal; }
+    .hero h1 strong { color: var(--hot); font-weight: 800; }
+    .hero-lead {
+      margin-top: 16px; font-size: 16.5px; color: var(--ink2); line-height: 1.68;
+      max-width: 540px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    .legend-row {
+      display: flex; flex-wrap: wrap; gap: 14px; margin-top: 20px;
+      font-size: 13px; font-weight: 600; color: var(--ink3);
+    }
+    .legend-row span { display: inline-flex; align-items: center; gap: 6px; }
+
+    /* Hero Showcase Frame */
+    .hero-stage { position: relative; }
+    .hero-frame {
+      background: #fff; border-radius: 26px; padding: 10px;
+      box-shadow: 0 1px 0 #fff inset, 0 26px 60px rgba(24, 52, 70, .15);
+      border: 1px solid rgba(30, 60, 80, .09);
+      cursor: zoom-in;
+      transition: transform .2s ease;
+    }
+    .hero-frame:hover { transform: translateY(-2px); }
+    .hero-frame img { border-radius: 18px; width: 100%; }
+    .hero-caption {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 10px 8px 4px; font-size: 12.5px; color: var(--ink3); font-weight: 600;
+    }
+    .hero-chip {
+      position: absolute; right: -12px; bottom: -18px;
+      width: 158px; background: #fff; border-radius: 20px; padding: 7px;
+      box-shadow: 0 18px 40px rgba(13, 26, 34, .18);
+      border: 1px solid var(--line);
+      cursor: zoom-in;
+    }
+    .hero-chip img { border-radius: 14px; width: 100%; aspect-ratio: 4/5; object-fit: cover; }
+    .hero-chip span {
+      display: block; font-size: 11.5px; font-weight: 700; color: var(--ink);
+      text-align: center; padding: 6px 2px 2px;
+    }
+
+    /* Metric Strip */
+    .metrics {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+      margin-top: 48px;
+    }
+    .metric {
+      background: var(--panel); border-radius: 22px; padding: 20px 22px;
+      box-shadow: var(--float); border: 1px solid rgba(255, 255, 255, .95);
+    }
+    .metric-val { font-size: 26px; font-weight: 750; color: var(--ink); line-height: 1.15; }
+    .metric-val .accent { color: var(--hot); }
+    .metric-val .teal { color: var(--teal); }
+    .metric-lbl { font-size: 13px; color: var(--ink2); margin-top: 6px; line-height: 1.45; }
+
+    /* Sections */
+    section { padding: 68px 0; }
+    .sec-head { max-width: 720px; margin-bottom: 28px; }
+    .kicker {
+      font-family: var(--mono); font-size: 12px; font-weight: 600;
+      letter-spacing: .08em; text-transform: uppercase; color: var(--teal);
+      margin-bottom: 8px;
+    }
+    h2 { font-size: clamp(25px, 3.3vw, 35px); font-weight: 800; letter-spacing: -.032em; line-height: 1.22; }
+    .sec-sub { margin-top: 10px; font-size: 16px; color: var(--ink2); }
+
+    /* Interactive 7-Screen Product Tour */
+    .tour-tabs {
+      display: flex; flex-wrap: wrap; gap: 6px; padding: 5px;
+      border-radius: 22px; background: var(--raise);
+      margin-bottom: 18px;
+    }
+    .tour-tab {
+      flex: 1 1 auto; min-height: 40px; padding: 0 15px; border-radius: 18px;
+      font-size: 13.5px; font-weight: 650; color: var(--ink2);
+      transition: .15s;
+    }
+    .tour-tab:hover { color: var(--ink); }
+    .tour-tab.on {
+      background: #fff; color: var(--ink);
+      box-shadow: 0 2px 10px rgba(30, 60, 80, .14);
+    }
+    .tour-stage {
+      background: #fff; border-radius: 28px; padding: 14px;
+      box-shadow: var(--lift); border: 1px solid rgba(30, 60, 80, .09);
+    }
+    .tour-img-wrap {
+      border-radius: 18px; overflow: hidden; background: #eef2f4;
+      cursor: zoom-in;
+    }
+    .tour-img-wrap img { width: 100%; max-height: 620px; object-fit: contain; margin: 0 auto; }
+    .tour-info {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 20px; flex-wrap: wrap; padding: 18px 10px 6px;
+    }
+    .tour-info h3 { font-size: 19px; font-weight: 780; letter-spacing: -.02em; }
+    .tour-info p { color: var(--ink2); font-size: 14.5px; margin-top: 4px; max-width: 700px; }
+    .tour-badge {
+      padding: 6px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+      background: rgba(0, 122, 146, .1); color: var(--teal); white-space: nowrap;
+    }
+
+    /* Visual Bento Grid (Vision + Real Figures) */
+    .bento { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .bento-card {
+      background: var(--panel); border-radius: var(--rr); overflow: hidden;
+      box-shadow: var(--lift); border: 1px solid rgba(255, 255, 255, .95);
+      display: flex; flex-direction: column;
+    }
+    .bento-media {
+      background: #dfe6ea; aspect-ratio: 16 / 11; overflow: hidden; cursor: zoom-in;
+    }
+    .bento-media img {
+      width: 100%; height: 100%; object-fit: cover; object-position: center 22%;
+      transition: transform .25s ease;
+    }
+    .bento-media:hover img { transform: scale(1.03); }
+    .bento-body { padding: 20px 22px 24px; flex: 1; display: flex; flex-direction: column; }
+    .step-no {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: var(--num); font-size: 12.5px; font-weight: 750; color: var(--teal);
+      margin-bottom: 8px;
+    }
+    .bento-body h3 { font-size: 18px; font-weight: 780; letter-spacing: -.02em; margin-bottom: 8px; }
+    .bento-body p { font-size: 14.5px; color: var(--ink2); line-height: 1.62; }
+
+    /* Aging-in-Place Highlight Banner (Darim Ink Dark Callout like .dare in play.css!) */
+    .dare-band {
+      margin-top: 22px;
+      background: var(--ink); color: #fff;
+      border-radius: 28px; padding: 28px 32px;
+      display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 28px; align-items: center;
+      box-shadow: 0 22px 48px rgba(13, 26, 34, .22);
+    }
+    .dare-band .kicker { color: #ff8d63; }
+    .dare-band h3 { font-size: clamp(22px, 2.7vw, 29px); font-weight: 800; letter-spacing: -.03em; line-height: 1.25; }
+    .dare-band p { color: rgba(255, 255, 255, .78); margin-top: 10px; font-size: 15px; line-height: 1.65; }
+    .dare-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .dare-gallery img {
+      width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 16px;
+      background: #fff; cursor: zoom-in;
+    }
+
+    /* Interactive Protocol Explorer */
+    .proto-shell {
+      background: #fff; border-radius: 28px; overflow: hidden;
+      box-shadow: var(--lift); border: 1px solid rgba(30, 60, 80, .1);
+      display: grid; grid-template-columns: 330px 1fr;
+    }
+    .proto-left {
+      padding: 26px; background: rgba(233, 238, 241, .55);
+      border-right: 1px solid var(--line);
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .field label { display: block; font-size: 13.5px; font-weight: 700; color: var(--ink2); margin-bottom: 6px; }
+    .field select {
+      width: 100%; min-height: 46px; padding: 10px 36px 10px 14px;
+      border-radius: 14px; border: 1px solid var(--line2); background: #fff;
+      font-size: 14.5px; font-weight: 600; appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23435863' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 12px center; background-size: 18px;
+    }
+    .proto-right { padding: 26px; display: grid; gap: 14px; align-content: start; }
+    .proto-box {
+      padding: 18px 20px; border-radius: 18px;
+      background: rgba(233, 238, 241, .45); border: 1px solid var(--line);
+    }
+    .proto-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+    .proto-top h4 { font-size: 17px; font-weight: 780; }
+    .status-pill {
+      font-size: 12.5px; font-weight: 700; padding: 4px 11px; border-radius: 999px;
+      background: rgba(15, 127, 90, .12); color: var(--good);
+    }
+    .status-pill.hot { background: rgba(255, 92, 38, .12); color: var(--hot-t); }
+    .proto-box p { font-size: 14.5px; color: var(--ink2); margin-top: 6px; }
+    .goal-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .goal-chips span {
+      font-size: 12.5px; font-weight: 650; padding: 5px 11px; border-radius: 10px;
+      background: #fff; color: var(--ink); border: 1px solid var(--line);
+    }
+
+    /* Validation Table */
+    .table-card {
+      background: #fff; border-radius: 24px; overflow: hidden;
+      box-shadow: var(--lift); border: 1px solid rgba(30, 60, 80, .1);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+    th, td { padding: 14px 20px; text-align: left; border-bottom: 1px solid var(--line); }
+    th { background: rgba(233, 238, 241, .65); font-size: 12.5px; font-weight: 750; color: var(--ink2); text-transform: uppercase; letter-spacing: .04em; }
+    td { color: var(--ink2); }
+    td strong { color: var(--ink); }
+    tr:last-child td { border-bottom: none; }
+
+    /* Warn box (exact base.css .warn-box) */
+    .warn-box {
+      margin-top: 18px; padding: 16px 20px; border-radius: 18px;
+      font-size: 14px; background: #fff3ee; color: var(--ink2);
+      box-shadow: inset 0 0 0 1px rgba(226, 60, 27, .24);
+    }
+    .warn-box strong { color: var(--care-t); }
+
+    /* Two-column Founder & Roadmap */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .panel-pad { padding: 28px; }
+    .fact-list { display: grid; gap: 10px; margin-top: 16px; }
+    .fact-list li {
+      padding: 13px 15px; border-radius: 14px;
+      background: rgba(255, 255, 255, .85); border: 1px solid var(--line);
+      font-size: 14px; color: var(--ink2);
+    }
+    .fact-list strong { color: var(--ink); }
+
+    /* CTA & Footer */
+    .cta {
+      background: #fff; border-radius: 30px; padding: 42px 32px; text-align: center;
+      box-shadow: var(--lift); border: 1px solid rgba(30, 60, 80, .1);
+    }
+    .cta p { color: var(--ink2); max-width: 600px; margin: 10px auto 24px; font-size: 15.5px; }
+    footer {
+      margin-top: 32px; border-top: 1px solid var(--line);
+      padding: 26px 0 46px; font-size: 13.5px; color: var(--ink3);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 90;
+      background: rgba(13, 26, 34, .82); backdrop-filter: blur(8px);
+      display: none; place-items: center; padding: 24px; cursor: zoom-out;
+    }
+    .lightbox.open { display: grid; }
+    .lightbox img {
+      max-width: min(1180px, 95vw); max-height: 88vh;
+      border-radius: 18px; background: #fff; box-shadow: 0 30px 80px rgba(0,0,0,.45);
+    }
+
+    /* Bilingual toggle */
+    body[data-lang="en"] .kr { display: none !important; }
+    body[data-lang="kr"] .en { display: none !important; }
+
+    @media (max-width: 920px) {
+      .hero-grid, .bento, .dare-band, .proto-shell, .two-col { grid-template-columns: 1fr; }
+      .metrics { grid-template-columns: repeat(2, 1fr); }
+      .proto-left { border-right: none; border-bottom: 1px solid var(--line); }
+      .nav-links { display: none; }
+      .hero-chip { position: static; width: 100%; margin-top: 12px; display: none; }
+    }
+  </style>
+</head>
+<body data-lang="en">
+  <header>
+    <div class="container bar">
+      <a href="#" class="brand">
+        <img src="assets/icon.svg" alt="Darim plumb-line icon" />
+        <span>Darim <small>다림</small></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#tour"><span class="en">Product Screens</span><span class="kr">실제 화면</span></a>
+        <a href="#vision"><span class="en">Functional Fitness</span><span class="kr">균형발달·재가</span></a>
+        <a href="#explorer"><span class="en">Protocols</span><span class="kr">연령별 검사</span></a>
+        <a href="#validation"><span class="en">Validation</span><span class="kr">정확도 검증</span></a>
+        <a href="#founder"><span class="en">Founder</span><span class="kr">창업자</span></a>
+      </nav>
+      <div class="bar-right">
+        <div class="seg" role="group" aria-label="Language switcher">
+          <button id="btnEn" class="on" onclick="setLang('en')">EN</button>
+          <button id="btnKr" onclick="setLang('kr')">한국어</button>
+        </div>
+        <a href="#contact" class="btn main small">
+          <span class="en">Pilot / Contact</span><span class="kr">도입·협업</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="pill-tag">
+              <span class="dot-hot"></span>
+              <span class="en">Camera-Only 3D Functional Fitness · Aging-in-Place (재가)</span>
+              <span class="kr">카메라 기반 3D 균형발달 · Functional Fitness · 재가 자립</span>
+            </div>
+
+            <h1>
+              <span class="en">1 Hour of <em>Functional Fitness</em> Every Day—Measured by Any Camera</span>
+              <span class="kr">하루 24시간 중 <strong>1시간의 균형발달</strong>을 <em>일상 속 카메라</em>로</span>
+            </h1>
+
+            <p class="hero-lead">
+              <span class="en">
+                In a super-aged society, one-on-one institutional care cannot scale. Darim turns ordinary laptops and tablets
+                into an evidence-based 3D posture, mobility, InBody, and live exercise coaching station—so adults 40–60+
+                and older workers build lifelong balance before rehabilitation is ever needed.
+              </span>
+              <span class="kr">
+                초고령사회에서 시설 돌봄만으로 어르신을 한 분씩 모시는 일은 불가능합니다.
+                다림은 노트북·태블릿 카메라만으로 3D 자세·관절 가동범위·균형·인바디·14종 실시간 운동 코칭을 하나로 연결해,
+                405060부터 어르신·고령 근로자가 요양시설 대신 집에서 스스로 자립(재가)할 수 있도록 돕습니다.
+              </span>
+            </p>
+
+            <div class="hero-actions">
+              <a href="#tour" class="btn main">
+                <span class="en">Explore Real Product Screens</span><span class="kr">실제 다림 화면 둘러보기</span>
+              </a>
+              <a href="#validation" class="btn line">
+                <span class="en">3D Accuracy &amp; Evidence</span><span class="kr">검증 수치 · 학술 근거</span>
+              </a>
+            </div>
+
+            <div class="legend-row">
+              <span><i class="k tight"></i><span class="en">Tight / Overactive</span><span class="kr">짧아졌을 수 있는 근육</span></span>
+              <span><i class="k weak"></i><span class="en">Weak / Underused</span><span class="kr">약해졌을 수 있는 근육</span></span>
+              <span><i class="k good"></i><span class="en">Peer Norm Band</span><span class="kr">또래 평균·표준 범위</span></span>
+            </div>
+          </div>
+
+          <div class="hero-stage">
+            <div class="hero-frame" onclick="openLightbox('assets/read.jpg')">
+              <img src="assets/read.jpg" alt="Darim 3D Posture and Integrated Assessment Console" />
+              <div class="hero-caption">
+                <span><span class="en">Darim Console · Integrated 3D Posture + InBody + Balance</span><span class="kr">다림 실제 화면 · 3D 자세 + 인바디 + 균형 통합 분석</span></span>
+                <span><span class="en">Click to zoom ↗</span><span class="kr">클릭해서 확대 ↗</span></span>
+              </div>
+            </div>
+            <div class="hero-chip" onclick="openLightbox('assets/chair-stand.jpg')">
+              <img src="assets/chair-stand.jpg" alt="Darim 30-second chair stand senior lower-body mobility test" />
+              <span><span class="en">30s Chair Stand · STEADI</span><span class="kr">30초 의자 일어서기</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="metrics">
+          <div class="metric">
+            <div class="metric-val num"><span class="teal">20–35</span>s</div>
+            <div class="metric-lbl"><span class="en">Full front &amp; side 3D posture scan using laptop or dual tablets</span><span class="kr">노트북·태블릿으로 앞·옆 전신 3D 자세 스캔 완료</span></div>
+          </div>
+          <div class="metric">
+            <div class="metric-val num">0.3° / <span class="accent">3.2°</span></div>
+            <div class="metric-lbl"><span class="en">Mean error on shoulder level / forward head angle (72-pose 3D benchmark)</span><span class="kr">어깨 높이 0.3° · 거북목 3.2° 평균 오차 (3D 모형 72자세 검증)</span></div>
+          </div>
+          <div class="metric">
+            <div class="metric-val num">14 <span class="en">Lifts</span><span class="kr">종</span> · 100%</div>
+            <div class="metric-lbl"><span class="en">Rep match across 31 scenes + 40/40 form-slip detections</span><span class="kr">14종 운동 31장면 횟수 100% 일치 · 40가지 실수 탐지</span></div>
+          </div>
+          <div class="metric">
+            <div class="metric-val num">AWGS · STEADI</div>
+            <div class="metric-lbl"><span class="en">Clinical norms grounded in AWGS 2025, CDC STEADI &amp; K-Fitness 100</span><span class="kr">AWGS 2025 근감소증 · CDC STEADI 낙상 · 국민체력100 근거</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REAL PRODUCT CONSOLE TOUR -->
+    <section id="tour">
+      <div class="container">
+        <div class="sec-head">
+          <div class="kicker"><span class="en">Shipped Software · Real Screenshots</span><span class="kr">이미 완성된 실제 제품 화면</span></div>
+          <h2><span class="en">From 20-Second Scan to 14-Lift Live Coaching &amp; Member Mobile App</span><span class="kr">20초 검사부터 14종 실시간 운동 코칭·회원 휴대폰 앱까지 한 흐름으로</span></h2>
+          <p class="sec-sub">
+            <span class="en">Every figure below is captured directly from Darim using synthetic 3D demo subjects—already running locally with TypeScript, React 19, Three.js, MediaPipe, Tesseract InBody OCR, and an offline Android APK.</span>
+            <span class="kr">아래 이미지는 모두 실제 다림 앱에서 가상 3D 마네킹으로 캡처한 화면입니다. 이미 로컬 PC·태블릿·오프라인 안드로이드 앱(20MB APK)까지 구동됩니다.</span>
+          </p>
+        </div>
+
+        <div class="tour-tabs" id="tourTabs"></div>
+
+        <div class="tour-stage">
+          <div class="tour-img-wrap" onclick="openLightbox(TOUR_ITEMS[activeTour].img)">
+            <img id="tourImg" src="assets/read.jpg" alt="Darim product screen" />
+          </div>
+          <div class="tour-info">
+            <div>
+              <h3 id="tourTitle"></h3>
+              <p id="tourDesc"></p>
+            </div>
+            <span class="tour-badge" id="tourBadge"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISION & 3-PHASE REAL-WORLD MODEL -->
+    <section id="vision">
+      <div class="container">
+        <div class="sec-head">
+          <div class="kicker"><span class="en">Beyond "Rehabilitation"</span><span class="kr">'재활치료'라는 단어부터 바꿉니다</span></div>
+          <h2><span class="en">Weaving Functional Fitness Into Places People Already Visit</span><span class="kr">병원 밖, 매일 가는 생활 공간에 녹아드는 균형발달 인프라</span></h2>
+          <p class="sec-sub">
+            <span class="en">Instead of waiting until an injury forces hospital rehab, Darim embeds low-friction movement and body screening into wellness hubs, neighborhood saunas &amp; gyms, welfare centers, and aging workforces.</span>
+            <span class="kr">아프고 나서 병원을 찾는 대신, 405060과 어르신이 매일 드나드는 복합 웰니스·동네 사우나·헬스장·복지센터·일터 안에서 자연스럽게 건강을 확인하고 자립 습관을 만듭니다.</span>
+          </p>
+        </div>
+
+        <div class="bento">
+          <article class="bento-card">
+            <div class="bento-media" onclick="openLightbox('assets/capture.jpg')">
+              <img src="assets/capture.jpg" alt="Hands-free guided camera capture screen" />
+            </div>
+            <div class="bento-body">
+              <div class="step-no">PHASE 01 · B2B WELLNESS</div>
+              <h3><span class="en">Integrated Gym · Golf · Sauna &amp; Rehab Hubs</span><span class="kr">청담형 복합 웰니스 · PT · 재활센터</span></h3>
+              <p>
+                <span class="en">Replaces $20K+ scanners with two tablets or a laptop. Large-type voice cues auto-capture posture and ROM in 20–35 seconds, pairing with InBody &amp; 3D bone/muscle views for instant coaching.</span>
+                <span class="kr">헬스장·골프장·사우나가 한 건물에 있는 복합 웰니스 및 PT·재활센터에 고가 장비 대신 패드 2대로 20초 스캔 도입. 큰 글씨·음성 안내로 누구나 쉽게 측정합니다.</span>
+              </p>
+            </div>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-media" onclick="openLightbox('assets/lift-lines.jpg')">
+              <img src="assets/lift-lines.jpg" alt="Real-time deadlift and pull-up camera coaching overlays" />
+            </div>
+            <div class="bento-body">
+              <div class="step-no">PHASE 02 · EVERYDAY HEALTH &amp; SAFETY</div>
+              <h3><span class="en">Neighborhood Saunas &amp; Older Worker Safety</span><span class="kr">동네 사우나·헬스장 상시체크 &amp; 고령 산재 예방</span></h3>
+              <p>
+                <span class="en">Contracts with local saunas and gyms frequented by 40–60+ adults and older workers for frequent InBody, blood-pressure, balance, and mobility checks—catching musculoskeletal &amp; fall risks before costly workplace injuries.</span>
+                <span class="kr">고령 근로자가 매일 들르는 사우나·헬스장과 제휴해 인바디·혈압·균형 검사를 일상화합니다. 고령 산재(넘어짐·근골격계)로 인한 막대한 손실을 현장에서 미리 예방합니다.</span>
+              </p>
+            </div>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-media" onclick="openLightbox('assets/phone.jpg')">
+              <img src="assets/phone.jpg" alt="Darim member mobile app with QR sync and daily home workout tracking" />
+            </div>
+            <div class="bento-body">
+              <div class="step-no">PHASE 03 · AGING-IN-PLACE (재가)</div>
+              <h3><span class="en">Independent Home Living Before Nursing Care</span><span class="kr">요양시설 전 단계, 집에서 스스로 자립하는 재가 돌봄</span></h3>
+              <p>
+                <span class="en">Auto-activates senior protocols at 65+ (55+ in welfare centers) and syncs zero-signup QR mobile / offline Android routines so grandparents practice safely at home every day.</span>
+                <span class="kr">65세 이상(복지센터 55세 이상) 자동 어르신 모드와 가입 없는 QR·오프라인 앱으로 센터 검사와 집에서의 하루 1시간 혼자 연습을 하나로 잇습니다.</span>
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <div class="dare-band">
+          <div>
+            <div class="kicker"><span class="en">Anatomy &amp; Senior Focus</span><span class="kr">3D 해부학 · 어르신 하체 자립 집중</span></div>
+            <h3>
+              <span class="en">Translucent 3D Bone &amp; Muscle Overlays Built for Clear Explanation—Not Guesswork</span>
+              <span class="kr">근육·뼈 전환 3D 모델로 어르신과 보호자도 한눈에 이해하는 몸 상태</span>
+            </h3>
+            <p>
+              <span class="en">
+                Built from BodyParts3D + Three.js, Darim toggles effortlessly between muscle and skeleton views,
+                highlighting exact shortened or weakened muscle groups alongside measurable fall-risk indicators
+                (quadriceps, gluteus maximus, single-leg stance, 30-second chair stand).
+              </span>
+              <span class="kr">
+                BodyParts3D와 Three.js로 구현한 성별·키 맞춤형 3D 인체에서 근육과 뼈를 즉시 전환해 보여줍니다.
+                어르신 자립의 핵심인 대퇴사두근·대둔근·무게중심 편차를 직관적으로 설명하고, 추후 클라우드 멀티모달 AI로
+                자연어 음성 코칭(TTS)과 개인 맞춤 교정 운동 영상까지 확장합니다.
+              </span>
+            </p>
+          </div>
+          <div class="dare-gallery">
+            <img src="assets/mode-bone.jpg" alt="Darim 3D translucent bone and muscle view" onclick="openLightbox('assets/mode-bone.jpg')" />
+            <img src="assets/case-3.jpg" alt="Darim senior 154cm lower-limb quadriceps and glute analysis" onclick="openLightbox('assets/case-3.jpg')" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE PROTOCOL EXPLORER -->
+    <section id="explorer">
+      <div class="container">
+        <div class="sec-head">
+          <div class="kicker"><span class="en">Evidence-Grounded Engine</span><span class="kr">연령·현장 맞춤형 검사 로직</span></div>
+          <h2><span class="en">Adaptive Protocols That Never Hallucinate Workouts</span><span class="kr">나이·통증·현장에 따라 달라지는 안전한 근거 중심 프로토콜</span></h2>
+          <p class="sec-sub">
+            <span class="en">Darim separates deterministic clinical tables from generative narration—always surfacing measurement error (±), age-peer norms, and evidence tiers.</span>
+            <span class="kr">다림은 운동 추천을 AI가 임의로 지어내지 않고 검증된 근거 표에서 선택하며, 측정 오차(±)와 연구 근거 등급을 함께 표시합니다.</span>
+          </p>
+        </div>
+
+        <div class="proto-shell">
+          <div class="proto-left">
+            <div class="field">
+              <label for="ageGroup"><span class="en">Age Cohort</span><span class="kr">연령대 선택</span></label>
+              <select id="ageGroup" onchange="renderProtocol()">
+                <option value="u40">Under 40 / 40세 미만</option>
+                <option value="4064" selected>40–64 (Functional Habit / 405060 습관 형성)</option>
+                <option value="6579">65–79 (Aging-in-Place / 재가 자립)</option>
+                <option value="80p">80+ (Essential Mobility / 고령 핵심)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="setting"><span class="en">Deployment Setting</span><span class="kr">도입 현장</span></label>
+              <select id="setting" onchange="renderProtocol()">
+                <option value="wellness">Integrated Gym · Golf · Sauna / 복합 웰니스</option>
+                <option value="community">Neighborhood Sauna · Older Worker Safety / 상시체크·산재예방</option>
+                <option value="welfare">Senior Welfare &amp; Home Care / 복지센터·재가</option>
+              </select>
+            </div>
+            <div style="font-size:13px; color:var(--ink3); line-height:1.55; padding-top:4px;">
+              <span class="en">Logic mirrors <code style="font-family:var(--mono);">src/core/testadvice.ts</code> &amp; <code style="font-family:var(--mono);">goals.ts</code> inside Darim.</span>
+              <span class="kr">실제 다림 코드(<code style="font-family:var(--mono);">testadvice.ts</code> · <code style="font-family:var(--mono);">goals.ts</code>)의 연령별 추천 로직을 그대로 반영했습니다.</span>
+            </div>
+          </div>
+          <div class="proto-right" id="protoOut"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VALIDATION -->
+    <section id="validation">
+      <div class="container">
+        <div class="sec-head">
+          <div class="kicker"><span class="en">Transparent Benchmarks</span><span class="kr">투명한 정량 검증 &amp; 학술 근거</span></div>
+          <h2><span class="en">Validated Against Ground-Truth 3D Models (72 Poses · 56 ROM · 31 Lift Scenes)</span><span class="kr">정답 각도를 아는 3D 인체 모형으로 검증하고 한계까지 투명하게 공개</span></h2>
+          <p class="sec-sub">
+            <span class="en">18-pass multi-frame inference reduces single-shot pose jitter by half, and every clinical target cites peer-reviewed research.</span>
+            <span class="kr">연속 3장 × 18회 다중 추론으로 측정 흔들림을 줄였고, 지난 기록과 오차 범위 안의 변화는 과장하지 않고 '측정 오차 안'으로 표시합니다.</span>
+          </p>
+        </div>
+
+        <div class="table-card">
+          <table>
+            <thead>
+              <tr>
+                <th><span class="en">Metric</span><span class="kr">측정 항목</span></th>
+                <th><span class="en">Automated 3D Benchmark</span><span class="kr">자동 3D 검증 결과</span></th>
+                <th><span class="en">Clinical &amp; Peer Reference</span><span class="kr">적용 학술·공공 기준</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong><span class="en">Shoulder Level / Head Tilt / Pelvis</span><span class="kr">어깨 높이 · 머리 기울기 · 골반</span></strong></td>
+                <td class="num"><strong>0.3° / 1.2° / 1.1°</strong> (r = 0.95–0.99)</td>
+                <td>72 synthetic male/female poses · 18-pass inference</td>
+              </tr>
+              <tr>
+                <td><strong><span class="en">Forward Head Angle (CVA)</span><span class="kr">거북목 각도</span></strong></td>
+                <td class="num"><strong>3.2°</strong> mean diff (r = 0.95)</td>
+                <td>PMC11042887 · Applied Sciences (2024) · Xing et al. (2026)</td>
+              </tr>
+              <tr>
+                <td><strong><span class="en">Joint Range of Motion (9 Tests)</span><span class="kr">관절 가동범위 (9종 · 56동작)</span></strong></td>
+                <td class="num"><strong>3.8°</strong> mean diff (0.7°–5.6°)</td>
+                <td>Gill et al. (2020, n=2,404) · Life 13(2):461 (2023)</td>
+              </tr>
+              <tr>
+                <td><strong><span class="en">Single-Leg Stance &amp; 30s Chair Stand</span><span class="kr">한 발 서기 · 30초 의자 일어서기</span></strong></td>
+                <td class="num"><strong>100% match</strong> (8/8 tests)</td>
+                <td><strong>CDC STEADI</strong> · <strong>AWGS 2025</strong> · <strong>K-Fitness 100 (Nature Sci Rep)</strong></td>
+              </tr>
+              <tr>
+                <td><strong><span class="en">14 Compound Lifts &amp; Form Slips</span><span class="kr">14종 운동 횟수 &amp; 실수 탐지</span></strong></td>
+                <td class="num"><strong>31/31 reps · 40/40 slips</strong> (99% specificity)</td>
+                <td>Eccentric tempo 91/93 within 20% · <code style="font-family:var(--mono);">npm run validate</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="warn-box">
+          <strong><span class="en">Honest Clinical Boundary:</span><span class="kr">의료기기 고지 및 검증 범위:</span></strong>
+          <span class="en"> Darim is a functional fitness &amp; movement screening assistant—not a medical device, and it does not diagnose disease. Clinical judgment remains with qualified trainers, therapists, and physicians. Synthetic 3D mannequin validation is complete; live human goniometer validation in Seoul pilot centers is our next milestone.</span>
+          <span class="kr"> 다림은 의료기기가 아니며 질병을 진단하지 않는 운동·기능 보조 도구입니다. 판단은 트레이너·치료사·의료진이 합니다. 현재 3D 인체 모형 정밀 검증을 마쳤으며, 서울 파일럿 센터에서 실제 인체 각도계 비교 검증을 진행할 예정입니다.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOUNDER & ROADMAP -->
+    <section id="founder">
+      <div class="container two-col">
+        <div class="card panel-pad">
+          <div class="kicker"><span class="en">Founder-Market Fit</span><span class="kr">창업자 소개</span></div>
+          <h2>Hyun Park <span style="font-size:17px; font-weight:600; color:var(--ink3);">박현</span></h2>
+          <p style="margin-top:8px; color:var(--ink2); font-size:14.5px;">
+            <span class="en">AI Researcher × National Certified Fitness Instructor building accessible longevity infrastructure in Seoul.</span>
+            <span class="kr">AI 연구자이자 국가자격 생활스포츠지도사로서, 모든 어르신이 건강하게 자립하는 움직임 인프라를 만듭니다.</span>
+          </p>
+          <ul class="fact-list">
+            <li><strong><span class="en">AI Research:</span><span class="kr">AI 연구:</span></strong> <span class="en">Incoming Integrated M.S./Ph.D. in AI, Seoul National University (2027); B.S. EECS, GIST (2027); Co-author of <em>SHRAG</em> (CIKM 2025 RDGENAI Workshop, arXiv:2512.00772).</span><span class="kr">서울대학교 AI대학원 석박사통합과정(2027 입학), GIST 전기전자컴퓨터공학 학사, CIKM 2025 워크숍 논문(SHRAG) 공동저자.</span></li>
+            <li><strong><span class="en">Fitness Credential:</span><span class="kr">운동 국가자격:</span></strong> <span class="en">Certified National Sports Instructor Level 2 — Bodybuilding (생활스포츠지도사 2급, Dec 2025).</span><span class="kr">문화체육관광부 국가자격 <strong>생활스포츠지도사 2급 (보디빌딩)</strong> 취득 (2025.12).</span></li>
+            <li><strong><span class="en">3D Vision &amp; Safety UX:</span><span class="kr">3D 비전 · 안전 창업:</span></strong> <span class="en">Former NeRF/3D AI Intern (IMR); Grand Prize, Defense Technology Startup Competition (HoloLens 2 lab safety, 20+ Silicon Valley interviews); UC Berkeley Haas KIC &amp; Korean I-Corps alumnus.</span><span class="kr">(주)IMR NeRF 3D 인턴, 국방기술 창업경진대회 최우수상(홀로렌즈 안전교육·실리콘밸리 20여 명 인터뷰), 버클리 KIC · 한국형 I-Corps 수료.</span></li>
+            <li><strong><span class="en">Applied AI Execution:</span><span class="kr">실전 AI 구현:</span></strong> <span class="en">1st Place, KISTI ScienceON AI Challenge (2025); Former AI Systems Developer, ROK Air Force Integrated Data Center.</span><span class="kr">KISTI ScienceON AI 챌린지 1위(2025), 국방통합데이터센터 AI 챗봇 TF 체계개발병.</span></li>
+          </ul>
+        </div>
+
+        <div class="card panel-pad">
+          <div class="kicker"><span class="en">2027 Roadmap &amp; Multimodal AI</span><span class="kr">2027 실증 및 멀티모달 AI 확장</span></div>
+          <h2><span class="en">Scaling From Studio Pilots to Everyday Longevity</span><span class="kr">파일럿 검증에서 일상 건강 인프라로</span></h2>
+          <ul class="fact-list">
+            <li><strong>Q1 2027 · Human Goniometer Validation:</strong> <span class="en">Field calibration with Seoul PT &amp; rehab specialists under real gym lighting and mirrors.</span><span class="kr">서울 지역 트레이너·재활치료사와 실제 인체 각도계 비교 검증 및 현장 조명·거울 강건성 테스트.</span></li>
+            <li><strong>Q2 2027 · Cloud Voice &amp; Video Coach:</strong> <span class="en">Integrate natural Korean/English voice coaching (2.5m hands-free guidance) and personalized age-safe short corrective exercise videos via frontier cloud APIs.</span><span class="kr">2.5m 거리에서도 편하게 듣는 자연어 음성 코칭(TTS)과 개인 맞춤 교정 운동 숏폼 영상·근거 요약 리포트 탑재.</span></li>
+            <li><strong>Q3 2027 · Sauna &amp; Wellness Health Loops:</strong> <span class="en">Deploy low-friction InBody + BP + functional mobility stations in community saunas and wellness hubs for 40–60+ adults &amp; older workers.</span><span class="kr">동네 사우나·헬스장·복합 웰니스 제휴 상시 건강체크 스테이션 실증(405060 · 고령 근로자).</span></li>
+            <li><strong>Q4 2027 · Aging-in-Place &amp; Occupational Safety:</strong> <span class="en">Expand municipal welfare center &amp; industrial safety pilots tracking fall and musculoskeletal injury prevention ROI.</span><span class="kr">지자체 재가 돌봄 및 고령 근로자 산업재해 예방 실증 확대.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="container">
+        <div class="cta">
+          <div class="kicker"><span class="en">Pilots · Research · Cloud &amp; Grant Partners</span><span class="kr">파일럿 · 연구 · 파트너십 문의</span></div>
+          <h2><span class="en">Partner with Darim</span><span class="kr">다림과 함께할 센터·연구자·파트너를 찾습니다</span></h2>
+          <p>
+            <span class="en">Looking for pilot wellness/rehab centers, senior welfare partners, industrial safety collaborators, and AI infrastructure support. Contact <strong style="color:var(--ink);">andrew6303@snu.ac.kr</strong>.</span>
+            <span class="kr">초기 파일럿에 함께할 헬스장·재활센터·사우나·복지센터·산업안전 담당자 및 연구 파트너의 연락을 기다립니다. 문의: <strong style="color:var(--ink);">andrew6303@snu.ac.kr</strong></span>
+          </p>
+          <div class="hero-actions" style="justify-content:center;">
+            <a href="mailto:andrew6303@snu.ac.kr?subject=Darim%20Pilot%20%2F%20Partnership" class="btn main">
+              <span class="en">Email Founder · andrew6303@snu.ac.kr</span><span class="kr">창업자에게 메일 보내기</span>
+            </a>
+            <a href="https://github.com/hpark6303" target="_blank" rel="noopener" class="btn line">
+              GitHub · hpark6303
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <span>© 2026–2027 Darim (다림) · Built by Hyun Park in Seoul, South Korea</span>
+    <span>Contact: andrew6303@snu.ac.kr · GitHub: <a href="https://github.com/hpark6303" target="_blank" rel="noopener" style="color:var(--teal); font-weight:650;">github.com/hpark6303</a></span>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightboxImg" src="" alt="Enlarged Darim product figure" />
+  </div>
+
+  <script>
+    const TOUR_ITEMS = [
+      {
+        img: "assets/read.jpg",
+        tab: { en: "3D Posture", kr: "3D 자세 분석" },
+        badge: { en: "Cross-Test Synthesis", kr: "다중 검사 통합" },
+        title: { en: "Integrated 3D Posture, Muscle Imbalance & Center of Mass", kr: "자세·기능·인바디가 같은 곳을 가리킬 때 맨 위에 묶어 제시" },
+        desc: {
+          en: "Combines front/side posture angles, single-leg balance, ROM, and InBody muscle mass onto a sex- and height-matched 3D body—highlighting tight (orange) vs. weak (blue) muscles with explicit ± measurement margins.",
+          kr: "앞·옆 자세, 한 발 서기, 관절 가동범위, 인바디 근육량이 모두 '오른쪽 다리 약화'를 가리키면 하나로 묶어 보여줍니다. 짧아진 근육(주황)과 약해진 근육(파랑), 측정 오차(±)를 함께 표시합니다."
+        }
+      },
+      {
+        img: "assets/tests.jpg",
+        tab: { en: "Functional & ROM", kr: "기능검사 · ROM" },
+        badge: { en: "9 ROM + Squat + Balance", kr: "관절 9종 + 균형" },
+        title: { en: "Age-Adaptive Functional Screening & 9 Joint ROM Tests", kr: "연령 맞춤 기능검사(스쿼트·한 발 서기·의자 일어서기)와 관절 9종" },
+        desc: {
+          en: "Scores overhead squat depth, torso lean, knee valgus (19°), and bilateral weight shift alongside age-peer averages from clinical studies and Korean National Fitness 100.",
+          kr: "오버헤드 스쿼트 깊이·무릎 모임·좌우 쏠림과 한 발 서기·30초 의자 일어서기·관절 9종을 또래 평균과 나란히 비교합니다."
+        }
+      },
+      {
+        img: "assets/body.jpg",
+        tab: { en: "InBody 3D", kr: "인바디 3D" },
+        badge: { en: "OCR + CSV + LookinBody API", kr: "사진 OCR · CSV · API" },
+        title: { en: "Segmental InBody Mapping & Personalized Center of Mass", kr: "인바디 결과지 5초 로컬 인식 및 좌우 근육 대칭 3D 시각화" },
+        desc: {
+          en: "Reads printed InBody sheets locally via OCR with automatic arithmetic cross-checks, imports CSV or LookinBody API records, and maps segmental left/right lean mass asymmetry directly onto the 3D body.",
+          kr: "결과지 사진을 서버 전송 없이 5초 만에 자동 검산해 읽고, 팔·다리 좌우 근육량 차이를 3D 몸 위에 직관적으로 표시합니다."
+        }
+      },
+      {
+        img: "assets/goal.jpg",
+        tab: { en: "Goal Planner", kr: "근거 목표 추천" },
+        badge: { en: "4 / 8 / 12-Week Clinical Targets", kr: "4·8·12주 논문 근거 목표" },
+        title: { en: "Evidence-Bounded 4/8/12-Week Goals Split by Trainer, Therapist & Home", kr: "트레이너 · 재활치료사 · 집에서 할 운동을 나누는 근거 기반 목표" },
+        desc: {
+          en: "Sets realistic targets anchored in clinical trial effect sizes—never exceeding peer norms or falling inside measurement error—and separates gym coaching, rehab screening, and home practice.",
+          kr: "실제 임상 연구에서 변화한 폭과 측정 오차를 반영해 무리 없는 4·8·12주 목표를 세우고, 트레이너·재활치료사·가정 운동을 나눠 제시합니다."
+        }
+      },
+      {
+        img: "assets/lift.jpg",
+        tab: { en: "14-Lift Coach", kr: "14종 실시간 운동" },
+        badge: { en: "Reps · Tempo · Velocity", kr: "횟수 · 네거티브 · 속도" },
+        title: { en: "Hands-Free Live Camera Coaching Across 14 Compound Exercises", kr: "버튼 누를 필요 없이 자동 카운트하는 14종 실시간 카메라 코칭" },
+        desc: {
+          en: "Tracks reps, eccentric (negative) seconds, rest periods, bar/body velocity drop, and live joint cues with body-contour overlays and 0.25x slow-motion replay.",
+          kr: "카메라 앞에 서면 첫 회부터 횟수·네거티브 시간(1.8/2초)·몸 속도·자세 흐트러짐을 자동 기록하고 ¼배 슬로모션으로 복기합니다."
+        }
+      },
+      {
+        img: "assets/change.jpg",
+        tab: { en: "Before / After", kr: "변화 추적" },
+        badge: { en: "Error-Aware Tracking", kr: "오차 감안 정직한 비교" },
+        title: { en: "Honest Longitudinal Progress Tracking", kr: "지난 검사와 나란히 비교하고 오차 안 변화는 과장하지 않는 추적" },
+        desc: {
+          en: "Displays side-by-side posture silhouettes and trend markers (e.g., forward head angle 39.6° → 47.9°), explicitly labeling changes smaller than measurement error as 'within measurement error'.",
+          kr: "이전·이번 정면/측면 변화와 15개 항목 추이를 한눈에 보여 주며, 측정 오차보다 작은 변화는 '측정 오차 안'으로 정직하게 안내합니다."
+        }
+      },
+      {
+        img: "assets/phone.jpg",
+        tab: { en: "Member Mobile", kr: "회원 휴대폰 · APK" },
+        badge: { en: "Zero-Signup QR + 20MB APK", kr: "QR 연결 + 오프라인 앱" },
+        title: { en: "Encrypted Member Mobile Companion & Offline Android App", kr: "가입 없이 QR로 여는 회원 휴대폰 화면과 20MB 안드로이드 앱" },
+        desc: {
+          en: "Members scan a one-time QR to view 3D results, goals, and daily home exercise streaks encrypted with noble-ciphers—or install the offline Android APK for reliable access at home.",
+          kr: "회원이 QR을 찍으면 암호화된 3D 결과와 오늘 할 운동·연속 달성 기록을 바로 보고, 오프라인 안드로이드 앱으로 집에서도 계속 연습합니다."
+        }
+      }
+    ];
+
+    const PROTOCOLS = {
+      u40: {
+        en: {
+          title: "Under 40 — Athletic Balance, Squat Mechanics & 14-Lift Tempo",
+          badge: "3–4 Min Full Baseline",
+          hot: false,
+          tests: "Front/Side 3D Posture · Overhead Squat · Shoulder Flexion · Hip Flexion & Abduction",
+          why: "Single-leg stance and chair-stand tests ceiling out in younger adults; Darim focuses on bilateral muscle symmetry (InBody), squat alignment, and eccentric tempo across 14 lifts.",
+          goals: ["CVA up to +5° in 12w (Xing et al. 2026)", "Bilateral muscle balance", "Sustainable daily 1-hour habit"]
+        },
+        kr: {
+          title: "40세 미만 — 스쿼트 정렬 · 좌우 근육 균형 · 14종 리프팅",
+          badge: "3~4분 정밀 스캔",
+          hot: false,
+          tests: "앞·옆 3D 자세 · 오버헤드 스쿼트 · 어깨 앞으로 들기 · 무릎 들기 · 다리 벌리기",
+          why: "한 발 서기와 의자 일어서기는 대부분 통과하므로 스쿼트 정렬, 인바디 좌우 근육 대칭, 14종 운동 네거티브 코칭에 집중합니다.",
+          goals: ["거북목 12주 최대 5° 개선 (Xing 외 2026)", "좌우 근육 불균형·네거티브 교정", "평생 가는 바른 움직임 습관"]
+        }
+      },
+      "4064": {
+        en: {
+          title: "40–64 — Preventive Functional Fitness & Early Decline Detection",
+          badge: "Habit & Workplace Safety",
+          hot: true,
+          tests: "Overhead Squat · Single-Leg Stance (Age Norm) · Shoulder Flexion · Hip Abduction (+ 30s Chair Stand from age 60)",
+          why: "Single-leg balance begins dropping measurably in the 40s–50s. Pairing quick balance & ROM checks with everyday sauna/gym InBody + blood pressure prevents silent sarcopenia and older-worker injuries.",
+          goals: ["Single-leg stance +8–12s in 12w (NCT03799952)", "Skeletal muscle index (AWGS 2025)", "Daily 1h Functional Fitness loop"]
+        },
+        kr: {
+          title: "40–64세 — 균형발달 습관 형성 & 고령 근로자 조기 예방",
+          badge: "일상 습관 · 산재 예방",
+          hot: true,
+          tests: "스쿼트 · 한 발 서기(연령 평균) · 어깨 들기 · 다리 벌리기 (+ 60세부터 30초 의자 일어서기)",
+          why: "40대부터 한 발 균형 시간이 줄기 시작합니다. 동네 사우나·헬스장에서 인바디·혈압과 함께 자주 체크해 근감소증과 산업재해를 미리 막습니다.",
+          goals: ["한 발 서기 12주 8~12초 향상 (NCT03799952)", "골격근지수(AWGS 2025) 유지", "매일 1시간 Functional Fitness 루틴"]
+        }
+      },
+      "6579": {
+        en: {
+          title: "65–79 — Aging-in-Place (재가) Independence Protocol",
+          badge: "Senior-Safe Auto Mode",
+          hot: true,
+          tests: "30-Second Chair Stand · Single-Leg Stance · Hip Flexion · Shoulder Flexion (Deep overhead squat auto-excluded)",
+          why: "Prioritizes leg power and fall prevention using CDC STEADI and Korean National Fitness 100 norms. Automatically adjusts coaching intensity for safe solo home practice.",
+          goals: ["30s chair stand +20–30% in 12w (Chen et al. 2026)", "Fall-risk reduction -23% (Sherrington et al.)", "Independent living at home"]
+        },
+        kr: {
+          title: "65–79세 — 어르신 재가 자립 프로토콜 (자동 안전 모드)",
+          badge: "어르신 안전 모드 자동",
+          hot: true,
+          tests: "30초 의자 일어서기 · 한 발 서기 · 무릎 들기 · 어깨 앞으로 들기 (낙상 위험 깊은 스쿼트 자동 제외)",
+          why: "다리 힘과 넘어짐 예방이 최우선입니다. CDC STEADI·국민체력100 기준과 비교해 복지센터와 집에서 안전하게 혼자 연습하도록 돕습니다.",
+          goals: ["30초 의자 일어서기 12주 ~30% 향상 (Chen 외 2026)", "낙상 위험 23% 감소 근거 운동", "요양시설 대신 집에서 자립 유지"]
+        }
+      },
+      "80p": {
+        en: {
+          title: "80+ — Essential Daily Living Mobility Protocol",
+          badge: "Minimal-Fatigue Core 3",
+          hot: false,
+          tests: "30-Second Chair Stand · Supported Single-Leg Balance · Shoulder Flexion",
+          why: "Focuses strictly on the three core movements required for independent daily life, with red-flag medical screening (dizziness, numbness, recent fracture) checked first.",
+          goals: ["Preserve chair-rise & walking power", "Red-flag screening → hospital referral first", "QR progress sharing with family"]
+        },
+        kr: {
+          title: "80세 이상 — 일상 자립 필수 3항목 프로토콜",
+          badge: "저피로 핵심 3항목",
+          hot: false,
+          tests: "30초 의자 일어서기 · 한 발 서기 · 어깨 앞으로 들기",
+          why: "일상 자립에 꼭 필요한 핵심 움직임만 안전하게 확인하며, 어지럼·저림·최근 골절 등 빨간 신호가 있으면 병원 확인을 최우선 권고합니다.",
+          goals: ["스스로 일어서고 걷는 핵심 근력 보존", "빨간 신호 사전 선별 및 병원 연계", "가족·복지센터와 QR 기록 공유"]
+        }
+      }
+    };
+
+    const SETTINGS = {
+      wellness: {
+        en: "Dual-tablet synchronized front/side capture (20s) + LookinBody API + 3D consultation report built for integrated gym/golf/sauna hubs and PT/rehab studios.",
+        kr: "태블릿 2대 동시 촬영(20초) + 인바디 API 연동 + 3D 근육 리포트로 청담형 복합 웰니스(헬스·골프·사우나) 및 PT·재활센터 상담 전환을 높입니다."
+      },
+      community: {
+        en: "Low-friction self-check loop in neighborhood saunas & gyms (InBody + blood pressure + 1-min functional balance) catching older workers' fall and musculoskeletal injury risk weekly.",
+        kr: "고령 근로자가 자주 찾는 동네 사우나·헬스장에 간편 체크 루프(인바디+혈압+1분 기능검사)를 깔아 넘어짐·근골격계 산재를 조기 예방합니다."
+      },
+      welfare: {
+        en: "Welfare-center mode (senior baseline from age 55+) + offline 20MB Android APK and zero-signup QR linking center assessments with safe daily home practice.",
+        kr: "복지센터 설정(55세부터 어르신 기준) + 오프라인 안드로이드 앱·QR 공유로 센터 검사와 집에서의 하루 1시간 자립 운동을 연결합니다."
+      }
+    };
+
+    let currentLang = 'en';
+    let activeTour = 0;
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.body.setAttribute('data-lang', lang);
+      document.getElementById('btnEn').classList.toggle('on', lang === 'en');
+      document.getElementById('btnKr').classList.toggle('on', lang === 'kr');
+      renderTour();
+      renderProtocol();
+    }
+
+    function renderTour() {
+      const tabsEl = document.getElementById('tourTabs');
+      tabsEl.innerHTML = TOUR_ITEMS.map((item, idx) => `
+        <button class="tour-tab ${idx === activeTour ? 'on' : ''}" onclick="selectTour(${idx})">
+          ${item.tab[currentLang]}
+        </button>
+      `).join('');
+
+      const item = TOUR_ITEMS[activeTour];
+      document.getElementById('tourImg').src = item.img;
+      document.getElementById('tourTitle').textContent = item.title[currentLang];
+      document.getElementById('tourDesc').textContent = item.desc[currentLang];
+      document.getElementById('tourBadge').textContent = item.badge[currentLang];
+    }
+
+    function selectTour(idx) {
+      activeTour = idx;
+      renderTour();
+    }
+
+    function renderProtocol() {
+      const age = document.getElementById('ageGroup').value;
+      const setting = document.getElementById('setting').value;
+      const p = PROTOCOLS[age][currentLang];
+      const s = SETTINGS[setting][currentLang];
+      const testLbl = currentLang === 'en' ? 'Recommended Tests' : '우선 추천 검사';
+      const setTitle = currentLang === 'en' ? 'Real-World Deployment Mode' : '선택한 현장 적용 방식';
+
+      document.getElementById('protoOut').innerHTML = `
+        <div class="proto-box">
+          <div class="proto-top">
+            <h4>${p.title}</h4>
+            <span class="status-pill ${p.hot ? 'hot' : ''}">${p.badge}</span>
+          </div>
+          <p><strong style="color:var(--ink);">${testLbl}:</strong> ${p.tests}</p>
+          <p>${p.why}</p>
+          <div class="goal-chips">${p.goals.map(g => `<span>✓ ${g}</span>`).join('')}</div>
+        </div>
+        <div class="proto-box">
+          <div class="proto-top">
+            <h4>${setTitle}</h4>
+            <span class="status-pill">Local-First · E2E QR</span>
+          </div>
+          <p style="margin-top:4px;">${s}</p>
+        </div>
+      `;
+    }
+
+    function openLightbox(src) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+
+    renderTour();
+    renderProtocol();
+  </script>
+</body>
+</html>
